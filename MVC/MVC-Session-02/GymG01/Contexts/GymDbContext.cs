@@ -6,11 +6,9 @@ namespace GymG01.Contexts
 {
     public class GymDbContext : DbContext 
     {
-        override protected void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        public GymDbContext(DbContextOptions<GymDbContext> options) : base(options)
         {
-            optionsBuilder.UseSqlServer("Server=.;Database=GymDb;Trusted_Connection=True;TrustServerCertificate=true; ");
         }
-
 
         protected override void OnModelCreating(ModelBuilder modelBuilder) // Fluent API 
         {
