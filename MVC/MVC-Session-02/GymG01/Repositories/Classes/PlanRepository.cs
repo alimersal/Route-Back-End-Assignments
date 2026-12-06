@@ -23,5 +23,18 @@ using Microsoft.EntityFrameworkCore;
         {
             return await dbcontext.Plans.FindAsync([id] , cancellationToken:ct);
         }
+
+        public async Task<int> UpdateAsync(CancellationToken ct = default)
+        {
+            try
+            {
+                return await dbcontext.SaveChangesAsync(ct);
+            }
+            catch (DbUpdateConcurrencyException ex)
+            {
+                Console.WriteLine(ex.Message);
+                return 0;
+            }
+        }
     }
 }

@@ -1,4 +1,4 @@
-﻿@model Plan
+@model Plan
 
 <div class="page-head">
     <div>
@@ -8,6 +8,7 @@
 </div>
 
 <form asp-action="Edit" method="post" class="card-r form-card">
+    <input type="hidden" asp-for="Id" />
 
     <div class="form-section">
         <div class="form-grid">
