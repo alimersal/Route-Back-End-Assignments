@@ -1,4 +1,4 @@
-﻿  using GymG01.Contexts;
+﻿using GymG01.Contexts;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 namespace GymG01.Controllers

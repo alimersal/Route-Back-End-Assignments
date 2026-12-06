@@ -1,0 +1,8 @@
+﻿using GymG01.Entities;
+namespace GymG01.Repositories.Interfaces
+{
+    public interface IPlanRepository
+    {
+        Task <  IEnumerable<Plan>> GetAllAsync(CancellationToken ct = default);
+    }
+}
