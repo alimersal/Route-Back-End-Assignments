@@ -2,6 +2,7 @@ using GymG01.Contexts;
 using GymG01.Entities;
 using GymG01.Repositories.Classes;
 using GymG01.Repositories.Interfaces;
+using GymG01.ViewModels.Plan;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 namespace GymG01.Controllers;
@@ -19,7 +20,16 @@ namespace GymG01.Controllers;
     public async Task<IActionResult> Index()
     {
        var plans = await planRepo.GetAllAsync();
-       return View(plans); // views(modal)
+        var planVM = plans.Select(P => new PlanViewModel()
+        {
+            Id = P.Id,
+            Name = P.Name,
+            Description = P.Description,
+            DurationDays = P.DurationDays,
+            Price = P.Price,
+            IsActive = P.IsActive
+        });
+       return View(planVM); // views(modal)
     }
     
     #region Edit Actions
@@ -39,20 +49,36 @@ namespace GymG01.Controllers;
           //error Message -> Future Implementation
           return RedirectToAction(nameof(Index));
         }
-        return View(plan);
+
+        EditPlanViewModel PlanVm = new EditPlanViewModel()
+        {
+            Name = plan.Name,
+            Price = plan.Price,
+            Description = plan.Description,
+            DurationDays = plan.DurationDays
+        };
+
+
+        return View(PlanVm);
     }
     [HttpPost]
-    public async Task<IActionResult> Edit(Plan plan , CancellationToken ct) 
+    public async Task<IActionResult> Edit(int id ,EditPlanViewModel plan , CancellationToken ct) 
     {
+        if (!ModelState.IsValid)
+        {
+            ModelState.AddModelError(string.Empty, "Failed to Update Plan, try again later...");
+            return View(plan);
+        }
+
         // Get plan from database
-        var planDB = await planRepo.GetByIdAsync(plan.Id, ct);
+        var planDB = await planRepo.GetByIdAsync(id, ct);
         if (planDB == null || !planDB.IsActive)
         {
             //error Message -> Future Implementation
             return RedirectToAction(nameof(Index));
         }
 
-        var hasMemberships = await membershipRepo.AnyAsync(M => M.PlanId == plan.Id && M.EndDate > DateTime.Now, ct);
+        var hasMemberships = await membershipRepo.AnyAsync(M => M.PlanId == id && M.EndDate > DateTime.Now, ct);
         if (hasMemberships)
         {
             //error Message -> Future Implementation
