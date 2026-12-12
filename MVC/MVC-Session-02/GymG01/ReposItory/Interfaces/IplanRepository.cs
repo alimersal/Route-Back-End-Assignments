@@ -1,17 +1,11 @@
-﻿using GymG01.Repositories.Classes;
+﻿using GymG01.Entities;
 
 namespace GymG01.ReposItory.Interfaces
 {
-    public class IplanRepository
+    public interface IplanRepository
     {
-        internal async Task<string?> GetAllAsync()
-        {
-            throw new NotImplementedException();
-        }
-
-        public static implicit operator IplanRepository(PlanRepository v)
-        {
-            throw new NotImplementedException();
-        }
+        Task<IEnumerable<Plan>> GetAllAsync(CancellationToken ct = default);
+        Task<Plan?> GetByIdAsync(int id, CancellationToken ct = default);
+        Task<int> UpdateAsync(CancellationToken ct = default);
     }
 }

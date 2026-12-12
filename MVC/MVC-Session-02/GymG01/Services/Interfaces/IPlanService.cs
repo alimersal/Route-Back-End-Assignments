@@ -1,0 +1,12 @@
+﻿using GymG01.ViewModels.Plan;
+
+namespace GymG01.Services.Interfaces
+{
+    public interface IPlanService
+    {
+        Task<IEnumerable<PlanViewModel>> GetAllPlanAsync(CancellationToken ct = default);
+        Task<EditPlanViewModel?> GetPlanToUpdateAsync(int id, CancellationToken ct = default);
+        Task<bool> UpdatePlanAsync(int id, EditPlanViewModel plan, CancellationToken ct = default);
+
+    }
+}
