@@ -1,0 +1,38 @@
+﻿@**@
+
+@{
+    string PageTitle = "Plans";
+    Console.WriteLine("");
+    List<int> Numbers = [1, 2, 3, 4, 5];
+    int Age = 15;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    
+</head>
+<body>
+    <h1>@PageTitle</h1>
+    <p>Hello From Razor View</p>
+    
+    @if (Age >= 18)
+    {
+        <h2>You are an adult.</h2>
+    }
+    else
+    {
+        <h2>You are a minor.</h2>
+    }
+    <ul>
+        @foreach (var number in Numbers)
+        {
+            <li>@number</li>
+        }
+    </ul>
+    
+    @*Tag Helper [ASP]*@
+    <a asp-controller="Home" asp-action="Index">Home Page</a>
+
+</body>
+</html>
